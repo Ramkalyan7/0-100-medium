@@ -1,6 +1,6 @@
 {
   "name": "@ram77777/medium-common",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "dist/index.js",
   "type": "module",
   "scripts": {
@@ -12,5 +12,6 @@
   "description": "",
   "dependencies": {
     "zod": "^4.1.12"
-  }
+  },
+  "files": ["dist"]
 }

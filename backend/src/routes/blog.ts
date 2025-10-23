@@ -136,7 +136,18 @@ blogRouter.get("/bulk", async (c) => {
 
     try {
 
-        const posts = await prisma.post.findMany();
+        const posts = await prisma.post.findMany({
+            select:{
+                content:true,
+                title:true,
+                id:true,
+                author:{
+                    select:{
+                        name:true
+                    }
+                }
+            }
+        });
         console.log(posts);
 
         if (!posts) {
@@ -163,6 +174,15 @@ blogRouter.get("/:id", async (c) => {
         const blog = await prisma.post.findUnique({
             where: {
                 id: c.req.param('id'),
+            },
+            select:{
+                title:true,
+                content:true,
+                author:{
+                    select:{
+                        name:true
+                    }
+                }
             }
         })
 
